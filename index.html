@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kavya PJ – BI Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0B1F3A;
+      --navy-mid: #132848;
+      --navy-light: #1C3A5E;
+      --gold: #C9A84C;
+      --gold-light: #E2C47E;
+      --cream: #F5F0E8;
+      --white: #FFFFFF;
+      --text-muted: #8A9BB0;
+      --border: rgba(201,168,76,0.2);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(11,31,58,0.96); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 60px; height: 64px; border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.2rem; font-weight: 700; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--cream); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.8; transition: opacity 0.2s, color 0.2s; }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy-light) 100%);
+      display: flex; align-items: center; padding: 100px 60px 60px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%); border-radius: 50%;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -100px; left: 30%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%); border-radius: 50%;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+    .hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 4vw, 4rem); font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 12px; }
+    .hero h1 span { color: var(--gold); }
+    .hero-role { font-size: 1.1rem; color: var(--text-muted); font-weight: 400; margin-bottom: 24px; letter-spacing: 0.3px; }
+    .hero-desc { color: rgba(245,240,232,0.7); font-size: 0.97rem; line-height: 1.8; margin-bottom: 40px; max-width: 480px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 13px 32px; border-radius: 4px; font-weight: 600; font-size: 0.88rem; letter-spacing: 0.5px; text-decoration: none; text-transform: uppercase; transition: background 0.2s, transform 0.2s; display: inline-block; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid rgba(201,168,76,0.5); color: var(--gold); padding: 13px 32px; border-radius: 4px; font-weight: 600; font-size: 0.88rem; letter-spacing: 0.5px; text-decoration: none; text-transform: uppercase; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+    .hero-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 40px; backdrop-filter: blur(8px); animation: fadeInRight 0.8s ease both; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .stat-item { text-align: center; padding: 20px; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .stat-label { color: var(--text-muted); font-size: 0.82rem; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+    .stat-divider { border: none; border-top: 1px solid var(--border); grid-column: 1/-1; }
+    .hero-tools { margin-top: 28px; }
+    .tools-label { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
+    .tool-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tool-badge { background: rgba(201,168,76,0.1); border: 1px solid var(--border); color: var(--gold-light); padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+    @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-left { animation: fadeInUp 0.7s ease both; }
+
+    /* SECTION BASE */
+    section { padding: 90px 60px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { margin-bottom: 56px; }
+    .section-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 2.5vw, 2.4rem); font-weight: 700; color: var(--navy); }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+    .avatar-block { width: 180px; height: 180px; border-radius: 12px; background: linear-gradient(135deg, var(--navy), var(--navy-light)); display: flex; align-items: center; justify-content: center; margin-bottom: 28px; }
+    .avatar-initials { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold); font-weight: 700; }
+    .about-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .about-title { color: var(--gold); font-size: 0.88rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .contact-list li { font-size: 0.88rem; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+    .contact-list .icon { width: 28px; height: 28px; background: rgba(201,168,76,0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+    .about-bio { font-size: 1rem; line-height: 1.9; color: #3a4a5c; margin-bottom: 32px; }
+    .expertise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .expertise-item { border: 1px solid #e8eef5; border-radius: 8px; padding: 16px 20px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .expertise-item:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(201,168,76,0.1); }
+    .expertise-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .expertise-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+    .expertise-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+
+    /* SKILLS */
+    #skills { background: var(--cream); }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .skill-group-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #dde4ec; }
+    .skill-bar-item { margin-bottom: 20px; }
+    .skill-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .skill-name { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+    .skill-pct { font-size: 0.82rem; color: var(--gold); font-weight: 600; }
+    .bar-track { background: #dde4ec; border-radius: 3px; height: 5px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--navy), var(--gold)); animation: grow 1.4s ease both; }
+    @keyframes grow { from { width: 0 !important; } }
+    .cert-cards { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+    .cert-card { display: flex; align-items: center; gap: 16px; background: var(--white); border: 1px solid #e8eef5; border-radius: 8px; padding: 16px 20px; transition: border-color 0.2s; }
+    .cert-card:hover { border-color: var(--gold); }
+    .cert-icon { font-size: 1.6rem; }
+    .cert-name { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+    .cert-issuer { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* PROJECTS */
+    #projects { background: var(--white); }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .project-card { border: 1px solid #e8eef5; border-radius: 12px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; background: var(--white); }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(11,31,58,0.12); border-color: var(--gold); }
+    .project-visual { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .pv-1 { background: linear-gradient(135deg, #0B1F3A 0%, #1C3A5E 100%); }
+    .pv-2 { background: linear-gradient(135deg, #132848 0%, #1f4a7a 100%); }
+    .pv-3 { background: linear-gradient(135deg, #0d2640 0%, #163354 100%); }
+    .pv-4 { background: linear-gradient(135deg, #1a2f4e 0%, #0B1F3A 100%); }
+    .pv-5 { background: linear-gradient(135deg, #0e2540 0%, #1b3a5c 100%); }
+    .pv-6 { background: linear-gradient(135deg, #15294a 0%, #0d2038 100%); }
+    .project-body { padding: 24px; }
+    .project-tag { display: inline-block; background: rgba(201,168,76,0.1); color: var(--gold); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+    .project-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .project-desc { font-size: 0.84rem; color: #5a6a7a; line-height: 1.7; margin-bottom: 16px; }
+    .project-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ptool { background: #f0f4f8; color: #4a6080; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
+    .project-impact { margin-top: 14px; padding-top: 14px; border-top: 1px solid #eef2f7; font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--cream); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--gold), transparent); }
+    .timeline-item { position: relative; margin-bottom: 48px; }
+    .timeline-dot { position: absolute; left: -38px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid var(--cream); box-shadow: 0 0 0 3px rgba(201,168,76,0.3); }
+    .tl-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .tl-role { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--navy); }
+    .tl-date { font-size: 0.8rem; color: var(--gold); font-weight: 600; background: rgba(201,168,76,0.1); padding: 3px 12px; border-radius: 20px; }
+    .tl-company { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; margin-bottom: 14px; }
+    .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .tl-bullets li { font-size: 0.9rem; color: #3a4a5c; line-height: 1.7; padding-left: 18px; position: relative; }
+    .tl-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--gold); font-size: 0.8rem; top: 3px; }
+
+    /* CONTACT */
+    #contact { background: var(--navy); }
+    #contact .section-title { color: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-text { color: rgba(245,240,232,0.7); font-size: 1rem; line-height: 1.8; margin-bottom: 36px; }
+    .contact-methods { display: flex; flex-direction: column; gap: 16px; }
+    .contact-method { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); transition: background 0.2s, border-color 0.2s; }
+    .contact-method:hover { background: rgba(201,168,76,0.06); border-color: rgba(201,168,76,0.4); }
+    .cm-icon { font-size: 1.2rem; }
+    .cm-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .cm-value { color: var(--cream); font-size: 0.92rem; font-weight: 500; margin-top: 2px; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .form-group input, .form-group textarea { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; transition: border-color 0.2s, background 0.2s; outline: none; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); background: rgba(255,255,255,0.07); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(138,155,176,0.6); }
+
+    /* FOOTER */
+    footer { background: #070f1e; padding: 28px 60px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-weight: 700; font-size: 1rem; }
+    .footer-copy { color: var(--text-muted); font-size: 0.8rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      section { padding: 70px 24px; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-grid, .about-grid, .contact-grid, .skills-layout { grid-template-columns: 1fr; gap: 40px; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 24px; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .expertise-grid, .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Kavya PJ</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Business Intelligence Developer</div>
+      <h1>Data That<br>Drives <span>Decisions</span></h1>
+      <p class="hero-role">5 Years of Experience · Power BI & Tableau Specialist</p>
+      <p class="hero-desc">
+        I build enterprise-grade BI solutions — from scalable data models to executive dashboards — that help organisations in logistics, transportation, and retail make faster, smarter decisions.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Enterprise Clients</div>
+        </div>
+        <hr class="stat-divider"/>
+        <div class="stat-item">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">BI Platforms</div>
+        </div>
+      </div>
+      <div class="hero-tools">
+        <div class="tools-label">Core Toolkit</div>
+        <div class="tool-badges">
+          <span class="tool-badge">Power BI</span>
+          <span class="tool-badge">Tableau</span>
+          <span class="tool-badge">Oracle SQL</span>
+          <span class="tool-badge">SAP BO</span>
+          <span class="tool-badge">Power Automate</span>
+          <span class="tool-badge">AWS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-sidebar">
+        <div class="avatar-block">
+          <span class="avatar-initials">KPJ</span>
+        </div>
+        <div class="about-name">Kavya PJ</div>
+        <div class="about-title">BI Developer · Technology Analyst</div>
+        <ul class="contact-list">
+          <li><span class="icon">📍</span> Kochi, Kerala, India</li>
+          <li><span class="icon">📞</span> +91 9747480183</li>
+          <li><span class="icon">📧</span> kavyanoel@gmail.com</li>
+          <li><span class="icon">💼</span> linkedin.com/in/kavya-pj</li>
+          <li><span class="icon">🎓</span> B.Tech, Computer Science</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div class="section-tag">About Me</div>
+          <div class="section-title">Developer. Analyst.<br>Problem Solver.</div>
+        </div>
+        <p class="about-bio">
+          I'm a goal-driven Power BI Developer and Technology Analyst at Infosys with over 5 years of hands-on expertise in Business Intelligence. I specialize in delivering end-to-end reporting solutions across Power BI, Tableau, SAP BusinessObjects, and SSRS — transforming raw operational data into clear, actionable insights.
+        </p>
+        <p class="about-bio">
+          I've worked on major enterprise engagements in logistics and transportation — including BPOST and CSX Transportation — where I designed scalable BI architectures and streamlined reporting pipelines that directly improved operational decision-making. I thrive at the intersection of data engineering, visual analytics, and business strategy.
+        </p>
+        <div class="expertise-grid">
+          <div class="expertise-item">
+            <div class="expertise-icon">📊</div>
+            <div class="expertise-name">Dashboard & Report Design</div>
+            <div class="expertise-desc">Power BI, Tableau, SSRS, SAP BO</div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-icon">🗄️</div>
+            <div class="expertise-name">SQL & Data Modeling</div>
+            <div class="expertise-desc">Oracle SQL, data virtualization</div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-icon">🔄</div>
+            <div class="expertise-name">ETL & Data Pipelines</div>
+            <div class="expertise-desc">SAP BODS, Apache Airflow, AWS</div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-icon">🤝</div>
+            <div class="expertise-name">Team Leadership</div>
+            <div class="expertise-desc">Agile delivery, mentoring, stakeholder mgmt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Technical Skills</div>
+      <div class="section-title">Tools & Technologies</div>
+    </div>
+    <div class="skills-layout">
+      <div>
+        <div class="skill-group-title">Visualisation & BI Platforms</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-name">Microsoft Power BI</span><span class="skill-pct">95%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-name">Tableau</span><span class="skill-pct">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-name">SAP BusinessObjects</span><span class="skill-pct">80%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-name">SSRS</span><span class="skill-pct">78%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+        </div>
+
+        <div class="skill-group-title" style="margin-top:36px;">Data & Engineering</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-name">Oracle SQL</span><span class="skill-pct">90%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-name">ETL / SAP BODS</span><span class="skill-pct">82%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-name">Apache Airflow / AWS</span><span class="skill-pct">75%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-name">Power Automate</span><span class="skill-pct">80%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Certifications</div>
+        <div class="cert-cards">
+          <div class="cert-card">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">PL-300 · Power BI Data Analyst Associate</div>
+              <div class="cert-issuer">Microsoft Certified</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">DP-600 · Fabric Analytics Engineer Associate</div>
+              <div class="cert-issuer">Microsoft Certified</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">Power BI Advanced Developer</div>
+              <div class="cert-issuer">Infosys Certified</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">Database & SQL Professional</div>
+              <div class="cert-issuer">Infosys Certified</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">Business Intelligence Associate</div>
+              <div class="cert-issuer">Infosys Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Portfolio</div>
+      <div class="section-title">Featured Projects</div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-visual pv-1">📦</div>
+        <div class="project-body">
+          <span class="project-tag">Power BI · BPOST</span>
+          <div class="project-title">Postal Operations Reporting Suite</div>
+          <p class="project-desc">Designed and delivered a comprehensive Power BI reporting suite for BPOST, streamlining operational reporting across parcel tracking, delivery performance, and workforce efficiency.</p>
+          <div class="project-tools">
+            <span class="ptool">Power BI</span><span class="ptool">Oracle SQL</span><span class="ptool">SAP BO</span>
+          </div>
+          <div class="project-impact">🚀 Streamlined reporting ops across multiple teams</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual pv-2">🚂</div>
+        <div class="project-body">
+          <span class="project-tag">Power BI · CSX Transportation</span>
+          <div class="project-title">Logistics BI Platform</div>
+          <p class="project-desc">Built scalable BI solutions for CSX Transportation — one of North America's largest rail networks — enabling data-driven decisions across freight operations and logistics planning.</p>
+          <div class="project-tools">
+            <span class="ptool">Power BI</span><span class="ptool">Tableau</span><span class="ptool">SSRS</span>
+          </div>
+          <div class="project-impact">📈 Scalable solution for enterprise logistics</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual pv-3">📊</div>
+        <div class="project-body">
+          <span class="project-tag">Tableau</span>
+          <div class="project-title">Operational KPI Dashboards</div>
+          <p class="project-desc">Developed interactive Tableau dashboards providing real-time visibility into key operational metrics — enabling leadership teams to monitor performance and respond quickly to anomalies.</p>
+          <div class="project-tools">
+            <span class="ptool">Tableau</span><span class="ptool">Oracle SQL</span><span class="ptool">ETL</span>
+          </div>
+          <div class="project-impact">⚡ Real-time visibility for leadership teams</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual pv-4">🔄</div>
+        <div class="project-body">
+          <span class="project-tag">ETL · SAP BODS</span>
+          <div class="project-title">Data Pipeline Automation</div>
+          <p class="project-desc">Designed and maintained automated ETL pipelines using SAP BODS and Apache Airflow on AWS — ensuring reliable, timely data delivery into reporting layers with minimal manual intervention.</p>
+          <div class="project-tools">
+            <span class="ptool">SAP BODS</span><span class="ptool">Apache Airflow</span><span class="ptool">AWS EC2</span>
+          </div>
+          <div class="project-impact">🤖 Fully automated data refresh workflows</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual pv-5">☁️</div>
+        <div class="project-body">
+          <span class="project-tag">Microsoft Fabric</span>
+          <div class="project-title">Fabric Analytics Migration</div>
+          <p class="project-desc">Led exploration and implementation of Microsoft Fabric (DP-600) capabilities — evaluating OneLake, Lakehouse, and Dataflow Gen2 for next-generation analytics modernisation.</p>
+          <div class="project-tools">
+            <span class="ptool">Microsoft Fabric</span><span class="ptool">Power BI</span><span class="ptool">OneLake</span>
+          </div>
+          <div class="project-impact">🔮 Future-ready analytics architecture</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual pv-6">⚙️</div>
+        <div class="project-body">
+          <span class="project-tag">Power Automate</span>
+          <div class="project-title">Report Distribution Automation</div>
+          <p class="project-desc">Built Power Automate workflows to automate report distribution, alert notifications, and dashboard refresh scheduling — reducing manual operational overhead across the BI team.</p>
+          <div class="project-tools">
+            <span class="ptool">Power Automate</span><span class="ptool">Power BI</span><span class="ptool">UC4 Atomic</span>
+          </div>
+          <div class="project-impact">⏱️ Eliminated manual report distribution</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Career</div>
+      <div class="section-title">Work Experience</div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-header">
+          <div class="tl-role">Technology Analyst – Business Intelligence</div>
+          <span class="tl-date">Mar 2021 – Present</span>
+        </div>
+        <div class="tl-company">Infosys Ltd. · Trivandrum, India</div>
+        <ul class="tl-bullets">
+          <li>Delivered end-to-end BI reporting solutions for enterprise clients BPOST and CSX Transportation across Power BI, SAP BusinessObjects, Tableau, and SSRS.</li>
+          <li>Streamlined reporting systems for BPOST, enhancing operational efficiency in postal and logistics workflows through automated Power BI dashboards.</li>
+          <li>Developed scalable BI solutions for CSX Transportation tailored to the logistics and freight industry, driving impactful data-driven decision-making.</li>
+          <li>Designed and maintained ETL pipelines using SAP BODS and Apache Airflow on AWS EC2 to ensure reliable data flow into reporting layers.</li>
+          <li>Automated reporting workflows and alerts using Power Automate and UC4 Atomic, significantly reducing manual overhead for the BI team.</li>
+          <li>Leveraged KNIME for data preparation and analytics, and used JIRA, Confluence, and ServiceNow for agile project management and delivery.</li>
+          <li>Mentored junior analysts and led requirements-gathering sessions with stakeholders to translate business needs into BI solutions.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-header">
+          <div class="tl-role">B.Tech – Computer Science & Engineering</div>
+          <span class="tl-date">Aug 2016 – May 2020</span>
+        </div>
+        <div class="tl-company">APJ Abdul Kalam Technological University · India · CGPA: 7.54</div>
+        <ul class="tl-bullets">
+          <li>Graduated with a strong foundation in computer science, databases, and software engineering principles.</li>
+          <li>Developed early interest in data systems and analytics, forming the basis for a career in Business Intelligence.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag" style="color: var(--gold);">Get In Touch</div>
+      <div class="section-title">Let's Work Together</div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-text">
+          I'm open to new BI Developer and Data Analyst opportunities — full-time roles, consulting engagements, or enterprise BI projects. If you're looking for someone who can own the full analytics stack from data pipeline to executive dashboard, let's connect.
+        </p>
+        <div class="contact-methods">
+          <div class="contact-method">
+            <span class="cm-icon">📧</span>
+            <div><div class="cm-label">Email</div><div class="cm-value">kavyanoel@gmail.com</div></div>
+          </div>
+          <div class="contact-method">
+            <span class="cm-icon">📞</span>
+            <div><div class="cm-label">Phone</div><div class="cm-value">+91 9747480183</div></div>
+          </div>
+          <div class="contact-method">
+            <span class="cm-icon">💼</span>
+            <div><div class="cm-label">LinkedIn</div><div class="cm-value">linkedin.com/in/kavya-pj</div></div>
+          </div>
+          <div class="contact-method">
+            <span class="cm-icon">📍</span>
+            <div><div class="cm-label">Location</div><div class="cm-value">Kochi, Kerala, India</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" placeholder="Your name"/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Job opportunity, project inquiry..."/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about the opportunity or project..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:fit-content; cursor:pointer; border:none;">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Kavya PJ · BI Developer</div>
+  <div class="footer-copy">© 2026 · Turning data into decisions, one dashboard at a time.</div>
+</footer>
+
+</body>
+</html>
